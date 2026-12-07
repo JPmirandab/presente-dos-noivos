@@ -69,3 +69,20 @@ export async function excluirCategoria(id: string): Promise<EstadoAcao> {
   atualizarTelas();
   return { sucesso: true };
 }
+
+export async function reordenarCategorias(ids: string[]): Promise<EstadoAcao> {
+  await exigirSessao();
+
+  const dados = z.array(z.string().min(1)).min(1).safeParse(ids);
+
+  if (!dados.success) return { erro: "Ordem inválida" };
+
+  try {
+    await servico.reordenarCategorias(dados.data);
+  } catch (erro) {
+    return tratarErro(erro);
+  }
+
+  atualizarTelas();
+  return { sucesso: true };
+}

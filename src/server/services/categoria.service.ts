@@ -47,3 +47,29 @@ export async function excluirCategoria(id: string) {
 
   await prisma.categoria.delete({ where: { id } });
 }
+
+export async function reordenarCategorias(idsNaNovaOrdem: string[]) {
+  const existentes = await prisma.categoria.findMany({ select: { id: true } });
+  const idsExistentes = new Set(existentes.map((c) => c.id));
+
+  const semRepetidos = new Set(idsNaNovaOrdem).size === idsNaNovaOrdem.length;
+  const mesmaLista =
+    semRepetidos &&
+    idsNaNovaOrdem.length === idsExistentes.size &&
+    idsNaNovaOrdem.every((id) => idsExistentes.has(id));
+
+  if (!mesmaLista) {
+    throw new ErroDeNegocio(
+      "A lista de categorias mudou. Recarregue a página e tente de novo.",
+    );
+  }
+
+  await prisma.$transaction(
+    idsNaNovaOrdem.map((id, indice) =>
+      prisma.categoria.update({
+        where: { id },
+        data: { ordem: indice + 1 },
+      }),
+    ),
+  );
+}
