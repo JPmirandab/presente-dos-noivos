@@ -29,8 +29,8 @@ model Configuracao {
   id                 Int      @id @default(1)
   nomesCasal         String
   fotoCasalUrl       String?
-  corPrimaria        String   @default("#B76E79")
-  corSecundaria      String   @default("#F5EFE6")
+  corPrimaria        String   @default("#9E5563")
+  corSecundaria      String   @default("#C9A96E")
   textoBoasVindas    String
   textoAgradecimento String
   textoPixAvulso     String
