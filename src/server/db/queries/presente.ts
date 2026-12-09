@@ -9,3 +9,18 @@ export async function listarPresentesPainel() {
     },
   });
 }
+
+export async function obterPresenteParaEdicao(id: string) {
+  return prisma.presente.findUnique({
+    where: { id },
+    include: {
+      links: {
+        orderBy: { ordem: "asc" },
+        select: { loja: true, url: true },
+      },
+      escolha: {
+        select: { nomeConvidado: true, forma: true },
+      },
+    },
+  });
+}

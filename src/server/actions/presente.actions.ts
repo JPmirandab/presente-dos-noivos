@@ -8,6 +8,7 @@ import { reaisParaCentavos } from "@/lib/dinheiro";
 import { presenteSchema } from "@/lib/validations/presente";
 import * as servico from "@/server/services/presente.service";
 import type { EstadoAcao } from "@/types/acoes";
+import { z } from "zod";
 
 function lerFormulario(formData: FormData) {
   const lojas = formData.getAll("linkLoja").map(String);
@@ -47,6 +48,42 @@ export async function criarPresente(
 
   try {
     await servico.criarPresente(dados.data);
+  } catch (erro) {
+    return tratarErroDeAcao(erro);
+  }
+
+  atualizarTelas();
+  redirect("/painel/presentes");
+}
+
+export async function editarPresente(
+  id: string,
+  _estadoAnterior: EstadoAcao,
+  formData: FormData,
+): Promise<EstadoAcao> {
+  await exigirSessao();
+
+  const idValido = z.string().min(1).parse(id);
+  const dados = presenteSchema.safeParse(lerFormulario(formData));
+  if (!dados.success) return { erro: dados.error.issues[0].message };
+
+  try {
+    await servico.atualizarPresente(idValido, dados.data);
+  } catch (erro) {
+    return tratarErroDeAcao(erro);
+  }
+
+  atualizarTelas();
+  redirect("/painel/presentes");
+}
+
+export async function excluirPresente(id: string): Promise<EstadoAcao> {
+  await exigirSessao();
+
+  const idValido = z.string().min(1).parse(id);
+
+  try {
+    await servico.excluirPresente(idValido);
   } catch (erro) {
     return tratarErroDeAcao(erro);
   }
