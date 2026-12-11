@@ -5,7 +5,7 @@ export async function listarPresentesPainel() {
     orderBy: [{ categoria: { ordem: "asc" } }, { nome: "asc" }],
     include: {
       categoria: { select: { id: true, nome: true } },
-      escolha: { select: { nomeConvidado: true } },
+      escolha: { select: { nomeConvidado: true, forma: true } },
     },
   });
 }

@@ -19,6 +19,7 @@ export async function escolherPresente(entrada: unknown): Promise<ResultadoEscol
     revalidatePath("/");
     revalidatePath("/painel");
     revalidatePath("/painel/presentes");
+    revalidatePath("/painel", "layout");
 
     return { sucesso: true, escolhaId, token };
   } catch (erro) {

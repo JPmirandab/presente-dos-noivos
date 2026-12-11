@@ -1,87 +1,62 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Gift, Plus } from "lucide-react";
-import { formatarReais } from "@/lib/dinheiro";
+import { Plus } from "lucide-react";
 import { listarPresentesPainel } from "@/server/db/queries/presente";
-import { buttonVariants } from "@/components/ui/button";
-
-type Presente = Awaited<ReturnType<typeof listarPresentesPainel>>[number];
+import {
+  ListaPresentesPainel,
+  type GrupoPresentes,
+} from "./_components/lista-presentes-painel";
 
 export default async function PresentesPage() {
   const presentes = await listarPresentesPainel();
 
-  const grupos = new Map<string, { nome: string; itens: Presente[] }>();
+  const grupos = new Map<string, GrupoPresentes>();
   for (const presente of presentes) {
     const grupo = grupos.get(presente.categoria.id) ?? {
+      id: presente.categoria.id,
       nome: presente.categoria.nome,
       itens: [],
     };
-    grupo.itens.push(presente);
+    grupo.itens.push({
+      id: presente.id,
+      nome: presente.nome,
+      valorCentavos: presente.valorCentavos,
+      fotoUrl: presente.fotoUrl,
+      escolha: presente.escolha,
+    });
     grupos.set(presente.categoria.id, grupo);
   }
 
+  const total = presentes.length;
+  const escolhidos = presentes.filter((p) => p.escolha).length;
+
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-3xl space-y-5">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Presentes</h1>
-        <Link href="/painel/presentes/novo" className={buttonVariants()}>
-          <Plus className="size-4" />
+        <div>
+          <h1 className="font-serif text-[2.1rem] leading-tight font-semibold md:text-[2.6rem]">
+            Presentes
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {total} {total === 1 ? "presente" : "presentes"} · {escolhidos}{" "}
+            {escolhidos === 1 ? "escolhido" : "escolhidos"}
+          </p>
+        </div>
+        <Link
+          href="/painel/presentes/novo"
+          className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4.5 font-semibold text-primary-foreground"
+        >
+          <Plus className="size-[18px]" aria-hidden="true" />
           Novo
         </Link>
       </div>
 
-      {presentes.length === 0 && (
-        <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
+      {total === 0 ? (
+        <p className="rounded-[20px] border border-dashed p-10 text-center text-muted-foreground">
           Nenhum presente cadastrado ainda.
         </p>
+      ) : (
+        <ListaPresentesPainel grupos={[...grupos.values()]} />
       )}
-
-      {[...grupos.values()].map((grupo) => (
-        <section key={grupo.nome} className="space-y-2">
-          <h2 className="text-sm font-medium text-muted-foreground">{grupo.nome}</h2>
-          <ul className="divide-y rounded-lg border">
-            {grupo.itens.map((presente) => (
-              <li key={presente.id}>
-                <Link
-                  href={`/painel/presentes/${presente.id}`}
-                  className="flex items-center gap-3 p-3 hover:bg-muted"
-                >
-                  <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
-                    {presente.fotoUrl ? (
-                      <Image
-                        src={presente.fotoUrl}
-                        alt=""
-                        fill
-                        sizes="56px"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <Gift className="size-5 text-muted-foreground" />
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{presente.nome}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {formatarReais(presente.valorCentavos)}
-                    </p>
-                  </div>
-
-                  {presente.escolha ? (
-                    <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-                      Escolhido
-                    </span>
-                  ) : (
-                    <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                      Disponível
-                    </span>
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
     </div>
   );
 }

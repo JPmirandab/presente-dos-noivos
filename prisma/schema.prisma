@@ -21,6 +21,7 @@ enum FormaPresente {
 model Usuario {
   id        String   @id @default(cuid())
   usuario   String   @unique
+  nome      String?
   senhaHash String
   criadoEm  DateTime @default(now())
 }
