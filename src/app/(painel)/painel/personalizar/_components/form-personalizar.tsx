@@ -21,6 +21,7 @@ export type ConfiguracaoDoFormulario = {
   textoPixAvulso: string;
   chavePix: string | null;
   qrCodeUrl: string | null;
+  dataCasamento: string | null;
 };
 
 function Secao({
@@ -64,6 +65,20 @@ export function FormPersonalizar({ configuracao }: { configuracao: ConfiguracaoD
             maxLength={80}
             required
           />
+        </div>
+                <div className="space-y-2">
+          <Label htmlFor="dataCasamento">Data do casamento (opcional)</Label>
+          <Input
+            id="dataCasamento"
+            name="dataCasamento"
+            type="date"
+            defaultValue={configuracao.dataCasamento ?? ""}
+            className="w-auto"
+          />
+          <p className="text-xs text-muted-foreground">
+            Aparece no topo da página dos convidados, com a contagem regressiva. Deixe em branco
+            para não mostrar.
+          </p>
         </div>
         <div className="space-y-2">
           <Label>Foto do casal</Label>

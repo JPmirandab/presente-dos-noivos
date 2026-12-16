@@ -19,3 +19,34 @@ export function tempoRelativo(data: Date, agora = new Date()) {
   }
   return "agora mesmo";
 }
+
+const formatadorPorExtenso = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function dataPorExtenso(data: Date) {
+  return formatadorPorExtenso.format(data);
+}
+
+export function dataParaCampo(data: Date) {
+  return data.toISOString().slice(0, 10);
+}
+
+function hojeEmBrasilia() {
+  const hoje = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+  return new Date(`${hoje}T00:00:00Z`);
+}
+
+export function diasAte(data: Date) {
+  const UM_DIA = 24 * 60 * 60 * 1000;
+  return Math.round((data.getTime() - hojeEmBrasilia().getTime()) / UM_DIA);
+}

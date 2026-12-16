@@ -37,6 +37,7 @@ export default async function PaginaConvidados() {
         nomesCasal={configuracao.nomesCasal}
         fotoCasalUrl={configuracao.fotoCasalUrl}
         textoBoasVindas={configuracao.textoBoasVindas}
+        dataCasamento={configuracao.dataCasamento}
       />
 
       <div className="px-6 pt-6 pb-4 text-center">

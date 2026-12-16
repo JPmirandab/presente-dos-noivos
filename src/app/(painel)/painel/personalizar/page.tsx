@@ -1,5 +1,6 @@
 import { obterConfiguracao } from "@/server/db/queries/configuracao";
 import { FormPersonalizar } from "./_components/form-personalizar";
+import { dataParaCampo } from "@/lib/datas";
 
 export default async function PersonalizarPage() {
   const configuracao = await obterConfiguracao();
@@ -30,6 +31,9 @@ export default async function PersonalizarPage() {
           textoPixAvulso: configuracao.textoPixAvulso,
           chavePix: configuracao.chavePix,
           qrCodeUrl: configuracao.qrCodeUrl,
+          dataCasamento: configuracao.dataCasamento
+            ? dataParaCampo(configuracao.dataCasamento)
+            : null,
         }}
       />
     </div>

@@ -33,6 +33,9 @@ export const configuracaoSchema = z.object({
     .max(100, "Chave Pix muito longa")
     .transform((valor) => valor || null),
   qrCodeUrl: urlOuVazio,
+    dataCasamento: z
+    .union([z.literal(""), z.iso.date({ error: "Data inválida" })])
+    .transform((valor) => (valor ? new Date(`${valor}T00:00:00Z`) : null)),
 });
 
 export type DadosConfiguracao = z.infer<typeof configuracaoSchema>;

@@ -38,6 +38,7 @@ model Configuracao {
   chavePix           String?
   qrCodeUrl          String?
   atualizadoEm       DateTime @updatedAt
+  dataCasamento      DateTime? @db.Date
 }
 
 model Categoria {

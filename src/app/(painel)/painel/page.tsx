@@ -9,6 +9,7 @@ import { obterConfiguracao } from "@/server/db/queries/configuracao";
 import { listarPixPendentes, obterNomeDoUsuario } from "@/server/db/queries/painel";
 import { AvatarCasal } from "./_components/avatar-casal";
 
+
 const estiloCard = "rounded-[20px] bg-card p-4 sombra-suave lg:rounded-3xl lg:p-5.5";
 
 export default async function PainelPage() {
