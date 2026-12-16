@@ -163,10 +163,10 @@ export default async function PainelPage() {
         )}
       </section>
 
-      <div className="flex gap-2.5 md:hidden">
+      <div className="flex flex-col gap-2.5 md:hidden">
         <Link
           href="/painel/presentes/novo"
-          className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-primary font-semibold text-primary-foreground"
+          className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-primary font-semibold text-primary-foreground"
         >
           <Plus className="size-[18px]" aria-hidden="true" />
           Novo presente
@@ -174,9 +174,10 @@ export default async function PainelPage() {
         <Link
           href="/"
           target="_blank"
-          className="flex min-h-12 flex-1 items-center justify-center rounded-full border bg-card font-medium"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full border bg-card font-medium"
         >
-          Ver a página
+          <Eye className="size-[18px]" aria-hidden="true" />
+          Ver página dos convidados
         </Link>
       </div>
     </div>
