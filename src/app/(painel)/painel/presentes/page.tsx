@@ -37,8 +37,7 @@ export default async function PresentesPage() {
             Presentes
           </h1>
           <p className="text-sm text-muted-foreground">
-            {total} {total === 1 ? "presente" : "presentes"} · {escolhidos}{" "}
-            {escolhidos === 1 ? "escolhido" : "escolhidos"}
+            Cadastre, edite e remova os presentes da lista.
           </p>
         </div>
         <Link
